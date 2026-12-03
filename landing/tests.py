@@ -371,11 +371,11 @@ class SiteTests(SimpleTestCase):
         self.assertEqual(sorted(p.name for p in (Path(settings.BASE_DIR) / "static/img/partners").iterdir()), ["andreessen-horowitz.png", "ycombinator.svg"])
 
     def test_hero_corner_says_backed_by_yc(self):
-        """His calls, 2026-11-08, 2026-11-24 and 2026-12-02: the hero's bottom-right is a now-playing pill, "Backed by" then Y Combinator in orange, no mark."""
+        """His calls, 2026-11-08, 2026-11-24 and 2026-12-02: the hero's bottom-right is a pill, "Backed by" then Y Combinator in orange, no mark, no icon (2026-12-03)."""
         home = self.client.get("/").content.decode()
         corner = home.split('class="backed"', 1)[1].split("</a>", 1)[0]
         self.assertIn('<span class="backed__k">Backed by <span class="backed__yc">Y Combinator</span></span>', corner)
-        self.assertIn('class="backed__bars"', corner)
+        self.assertNotIn("backed__bars", corner)
         self.assertNotIn("<img", corner)
         self.assertNotIn("Andreessen", corner)
         # his call, 2026-11-24: a press on the mark goes down to the investors
