@@ -1890,7 +1890,6 @@ body:has(.hero--card) .topbar { --bg: var(--page); --ink: #1A1815; --ink-soft: r
     .hero--card .flick__stage { width: 92px; height: 26px; }
     .backed { gap: 6px; }
     .backed__k { font-size: 12px; }
-    .backed__logo { width: 24px; }
     .hero--card .glass-button-wrap { font-size: 14px; }
     .hero--card .glass-button-text { min-height: 40px; padding: 0 18px; font-size: 12.5px; }
 }
@@ -1917,7 +1916,8 @@ body:has(.hero--card) .topbar { --bg: var(--page); --ink: #1A1815; --ink-soft: r
 .hero--photo .hero__photo .hero__film { object-position: 50% 68%; }
 .hero--photo .lede__actions { padding: 0; }
 .hero--photo .flick { padding: 0; }
-.backed { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 9px; margin-left: auto; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+/* words only since 2026-12-02: centred on the button, which also lifts the line clear of the screen's rounded clip */
+.backed { display: inline-flex; flex-direction: column; align-items: flex-end; align-self: center; gap: 9px; margin-left: auto; color: var(--ink); -webkit-tap-highlight-color: transparent; }
 .backed__k { font: 400 13.5px/1.4 var(--label); letter-spacing: .04em; color: rgba(26, 24, 21, .58); transition: color .3s ease; }
 .backed:hover .backed__k { color: var(--ink); }
 /* Investors, measured off etched.com (2026-11-24): a 17px line at 70% ink, then
@@ -1931,7 +1931,6 @@ section.backers { scroll-margin-top: 33vh; }
 .backers__grid { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
 .backers__cell { position: relative; height: 50px; }
 .backers__logo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: url(#backers-ink); }
-.backed__logo { display: block; width: clamp(28px, 2.4vw, 34px); height: auto; }
 @media (max-aspect-ratio: 6/5) {
     .hero--photo .hero__sticky { height: auto; min-height: 0; }
     .hero--photo .hero__screen { flex: 0 0 auto; aspect-ratio: auto; }
