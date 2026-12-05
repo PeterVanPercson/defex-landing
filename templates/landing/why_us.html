@@ -339,14 +339,7 @@
         {% if messages %}{% for message in messages %}<p class="ask__flash ask__flash--{{ message.tags }}" role="status">{{ message }}</p>{% endfor %}{% endif %}
     </section>
 
-    <!-- The three offices, each with the time it is there right now, set by
-         static/js/why.js. Without JS the cities stand on their own. -->
-    <section class="wy-sec wy-where" aria-labelledby="where-title">
-        <h2 class="wy-kicker" id="where-title" data-reveal>Where we are.</h2>
-        <ul class="cities">
-            {% for office in company.offices %}<li class="city" data-reveal><span class="city__n">{{ office.city }}</span><span class="city__t" data-tz="{{ office.time_zone }}"></span></li>{% endfor %}
-        </ul>
-    </section>
+    {# the offices and their clocks went on 2026-12-04 (his call: no locations) #}
 </main>
 
 {% include "landing/_footer.html" with dark=1 here=1 %}
