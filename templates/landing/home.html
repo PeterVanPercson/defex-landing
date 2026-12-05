@@ -154,13 +154,7 @@
         <p data-reveal class="meet-cta"><a class="meet-cta__btn" href="/prototype/">Test our prototype <span aria-hidden="true">&rarr;</span></a></p>
     </section>
 
-    <!-- The factories that work with us, by name, rolling. Black, with white
-         marks, between Meet the robot and the close (his call, 2026-10-04). -->
-    <section class="inline sheet inline--black" id="in-line" data-nav-dark aria-labelledby="in-line-title">
-        <h2 data-reveal class="inline__k" id="in-line-title">Works with us</h2>
-        {% include "landing/_inline.html" %}
-    </section>
-
+    {# the Works with us logos went on 2026-12-04 (his call) #}
     <!-- The close asks for an email and nothing else (his call, 2026-10-05:
          no booking calendar). The same form as Why us; /contact/ sends them
          back here with the reply. -->
@@ -188,5 +182,4 @@
 <script src="{% static 'js/meet.js' %}?v={{ asset_v }}" defer></script>
 <script src="{% static 'js/steps.js' %}?v={{ asset_v }}" defer></script>
 <script src="{% static 'js/reveal.js' %}?v={{ asset_v }}" defer></script>
-<script src="{% static 'js/roll.js' %}?v={{ asset_v }}" defer></script>
 {% endblock %}

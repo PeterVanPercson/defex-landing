@@ -1727,6 +1727,10 @@ body { font: 400 16px/1.6 var(--font); }
 .meet-sec.meet-sec--flow:has(+ .inline--black) { padding-bottom: clamp(56px, 9vh, 104px); }
 .meet-sec.meet-sec--flow:has(+ .inline--black)::after { height: 0; }
 .inline--black + .contact.dark::before { height: 0; }
+/* With the logos gone (2026-12-04) the robot's dark runs straight into the close. */
+.meet-sec.meet-sec--flow:has(+ .contact.dark) { padding-bottom: clamp(56px, 9vh, 104px); }
+.meet-sec.meet-sec--flow:has(+ .contact.dark)::after { height: 0; }
+.meet-sec--flow + .contact.dark::before { height: 0; }
 
 @media (max-width: 900px) {
     .rolecard { grid-template-columns: minmax(0, 1fr); gap: 16px; }
