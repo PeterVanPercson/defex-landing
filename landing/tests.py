@@ -129,7 +129,7 @@ class SiteTests(SimpleTestCase):
         ("Robots are cheap.") comes straight after the hero, then Meet the robot
         (the Partners row went on 2026-11-23, his call). Nothing links to the film any more."""
         home = self.client.get("/").content.decode()
-        order = ['id="top"', 'id="why"', 'id="meet"', 'id="in-line"', 'id="contact"']
+        order = ['id="top"', 'id="why"', 'id="meet"', 'id="contact"']
         for before, after in zip(order, order[1:]):
             self.assertLess(home.index(before), home.index(after), (before, after))
         self.assertNotIn("#origin-film", self.client.get("/why-us/").content.decode())
@@ -159,17 +159,21 @@ class SiteTests(SimpleTestCase):
         self.assertIn('<input type="text" inputmode="email" name="email" autocomplete="email"', careers)
         self.assertNotIn('type="email"', careers)
 
-    def test_works_with_us_is_black_on_home(self):
-        """His call, 2026-10-04: between Meet the robot and the close, Works with
-        us is black with white marks, not a strip of paper; the bar stays dark."""
-        home = self.client.get("/").content.decode()
-        self.assertIn('class="inline sheet inline--black" id="in-line" data-nav-dark', home)
+    def test_works_with_us_logos_are_gone(self):
+        """His call, 2026-12-04: no logos of the companies that work with us,
+        on the home page or the pitch; the robot runs straight into the close."""
+        from landing.discovery import IN_LINE
+        for path in ("/", "/why-us/"):
+            html = self.client.get(path).content.decode()
+            self.assertNotIn('id="in-line"', html, path)
+            self.assertNotIn("Works with us", html, path)
+            self.assertNotIn('class="roll__logo"', html, path)
+            self.assertNotIn("js/roll.js", html, path)
+            for company in IN_LINE:
+                self.assertNotIn(f'alt="{company["name"]}"', html, (path, company["name"]))
         css = (Path(settings.BASE_DIR) / "static/css/site.css").read_text()
-        self.assertIn(".inline--black .roll__logo { filter: grayscale(1) invert(1) contrast(.9);", css)
-        self.assertIn(".meet-sec.meet-sec--flow:has(+ .inline--black)::after { height: 0; }", css)
-        self.assertIn(".inline--black + .contact.dark::before { height: 0; }", css)
-        # /why-us/ keeps its own dark row
-        self.assertNotIn("inline--black", self.client.get("/why-us/").content.decode())
+        self.assertIn(".meet-sec.meet-sec--flow:has(+ .contact.dark)::after { height: 0; }", css)
+        self.assertIn(".meet-sec--flow + .contact.dark::before { height: 0; }", css)
 
     def test_cookie_policy_and_notice(self):
         """His call, 2026-10-04: a cookie policy page and a notice drawn as the
@@ -198,18 +202,6 @@ class SiteTests(SimpleTestCase):
         css = (Path(settings.BASE_DIR) / "static/css/site.css").read_text()
         self.assertIn(".cookie { position: fixed; left: 50%; bottom:", css)
         self.assertNotIn("#FFFFFF; color: #09090B", css)
-
-    def test_logos_show_colour_on_black_and_azure_sits_level(self):
-        """His calls, 2026-10-04: on the black Works with us rows a pointer or a
-        tap shows a mark's own colours."""
-        home = self.client.get("/").content.decode()
-        works = home.split('id="in-line"', 1)[1].split("</ul>", 1)[0]
-        self.assertIn('alt="NOVA Solutions"', works)
-        self.assertIn('data-on-dark="flip"', works)
-        self.assertIn('data-on-dark="mono"', works)
-        css = (Path(settings.BASE_DIR) / "static/css/site.css").read_text()
-        self.assertIn(":is(.inline--black, .inline--dark) .roll__i:is(:hover, .is-touched) .roll__logo { filter: none; opacity: 1; }", css)
-        self.assertIn("max-height: calc(var(--roll-h) * var(--s, 1))", css)
 
     def test_past_its_edges_the_home_page_is_paper(self):
         """What shows when a page is pulled past its top is the root's colour.
@@ -327,39 +319,6 @@ class SiteTests(SimpleTestCase):
             bad = self.client.post("/contact/", dict(payload, option="free-robot"), follow=True)
         self.assertIn("what you want", bad.content.decode())
 
-    def test_registered_companies_roll_by_name(self):
-        """Husan's call: one list (discovery.IN_LINE) feeds a rolling row labelled
-        "Works with us" (was "Registered"), after the case on the home page and after "Factories are
-        already in line" on the pitch. Every mark is the company's own file,
-        served as it was sent; the greyed look is CSS. The row is laid out four
-        times so it never runs dry, and only the first set is read out."""
-        from landing.discovery import IN_LINE
-        self.assertGreaterEqual(len(IN_LINE), 6)
-        home = self.client.get("/").content.decode()
-        pitch = self.client.get("/why-us/").content.decode()
-        self.assertLess(home.index('id="why"'), home.index('id="in-line"'))
-        self.assertLess(home.index('id="in-line"'), home.index('id="contact"'))
-        self.assertLess(pitch.index('id="proof"'), pitch.index('id="in-line"'))
-        self.assertLess(pitch.index('id="in-line"'), pitch.index('id="pricing"'))
-        for page in (home, pitch):
-            row = page.split('id="in-line"', 1)[1].split("</ul>", 1)[0]
-            # his words, 2026-10-04: the factories that paid "work with us", not "Registered"
-            self.assertIn(">Works with us<", row)
-            self.assertNotIn(">Registered<", row)
-            for gone in ("Factories already in line", "Including"):
-                self.assertNotIn(gone, row)
-            self.assertEqual(row.count('class="roll__i"'), len(IN_LINE))
-            self.assertEqual(row.count('class="roll__i roll__i--copy" aria-hidden="true"'), 3 * len(IN_LINE))
-            for company in IN_LINE:
-                self.assertEqual(row.count(f'alt="{company["name"]}"'), 1)
-                self.assertEqual(row.count(f'/static/{company["logo"]}?v='), 4)
-        for company in IN_LINE:
-            self.assertTrue((Path(settings.BASE_DIR) / "static" / company["logo"]).exists(), company["logo"])
-        css = (Path(settings.BASE_DIR) / "static/css/site.css").read_text()
-        self.assertRegex(css, r"@keyframes roll \{ to \{ transform: translateX\(-25%\); \} \}")
-        self.assertRegex(css, r"prefers-reduced-motion: reduce\) \{\s*\.roll__track \{ animation: none;")
-        self.assertNotIn("in_line", self.client.get("/company.json").content.decode())
-
     def test_the_partners_row_is_gone(self):
         """His call, 2026-11-23: with Y Combinator behind us the Partners row
         is off the home page; the investors stand in their own block (2026-11-24)."""
@@ -367,7 +326,7 @@ class SiteTests(SimpleTestCase):
         self.assertNotIn('id="partners"', home)
         for gone in ("NVIDIA", "University of Michigan", "MathWorks", "Google"):
             self.assertNotIn(f'alt="{gone}"', home)
-        self.assertEqual(home.count('id="roll-ink"'), 1)
+        self.assertEqual(home.count('id="roll-ink"'), 0)
         self.assertEqual(sorted(p.name for p in (Path(settings.BASE_DIR) / "static/img/partners").iterdir()), ["andreessen-horowitz.png", "ycombinator.svg"])
 
     def test_hero_corner_says_backed_by_yc(self):
