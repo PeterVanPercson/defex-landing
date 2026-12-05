@@ -22,11 +22,9 @@ PUBLIC_COMPANY = {
     "url": CANONICAL_ORIGIN + "/",
     "description": "Defex is building AI-powered robots that plug connectors into circuit boards and wiring harnesses, then test that each one is actually connected. For electronics and AI server factories.",
     "location": "San Francisco, California, United States",
-    # headquarters first, then the other two offices, west to east
+    # his call, 2026-12-04: Hong Kong and Shanghai are off the site; San Francisco only
     "offices": [
         {"city": "San Francisco", "region": "California", "country": "United States", "time_zone": "America/Los_Angeles"},
-        {"city": "Hong Kong", "country": "Hong Kong SAR", "time_zone": "Asia/Hong_Kong"},
-        {"city": "Shanghai", "country": "China", "time_zone": "Asia/Shanghai"},
     ],
     "product": {
         "focus": "Connectors",
@@ -155,8 +153,7 @@ def llms_txt(request):
     lines = [
         "# Defex", "",
         "> " + PUBLIC_COMPANY["description"], "",
-        "Defex (legally " + PUBLIC_COMPANY["legal_name"] + ", a Delaware corporation, also written Defex Robotics) is based in " + PUBLIC_COMPANY["location"]
-        + ", with offices in " + " and ".join(office["city"] for office in PUBLIC_COMPANY["offices"][1:]) + ". "
+        "Defex (legally " + PUBLIC_COMPANY["legal_name"] + ", a Delaware corporation, also written Defex Robotics) is based in " + PUBLIC_COMPANY["location"] + ". "
         + husan["name"] + " is " + husan["role"] + "; " + hasan["name"] + " is " + hasan["role"] + ". "
         "Canonical domain: defexrobotics.com (defex.app redirects here).", "",
         "## Pages",
