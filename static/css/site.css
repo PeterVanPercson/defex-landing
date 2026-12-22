@@ -1920,22 +1920,28 @@ body:has(.hero--card) .topbar { --bg: var(--page); --ink: #1A1815; --ink-soft: r
 .hero--photo .flick { padding: 0; }
 /* His pick 2026-12-03 (#10 of ten): the twin of "Test our product", its edge
    light in YC orange turning slowly; smaller than the button (2026-12-04). */
-@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .glass-button-wrap.backed { align-self: center; margin-left: auto; font-size: 12px; }
 .backed .glass-button-text { min-height: 34px; padding: 0 12px; font: 400 12px/1 var(--text); letter-spacing: .02em; }
-/* His pick 2026-12-21 ("comet", #1 of five; the plain rim "felt mundane"): two
-   white-hot comets run a thicker rim and their light spills under the glass. */
-.glass-button-wrap.backed { --border-width: 1.5px; }
-.backed .glass-button::after { background: conic-gradient(from var(--spin), rgba(255, 102, 0, 0) 0%, rgba(255, 102, 0, 0) 24%, rgba(255, 102, 0, .9) 40%, #FF9A45 46%, #FFF4E6 49%, rgba(255, 102, 0, 0) 53%, rgba(255, 102, 0, 0) 74%, rgba(255, 102, 0, .9) 90%, #FF9A45 96%, #FFF4E6 99%, rgba(255, 160, 80, .5) 100%), linear-gradient(rgba(255, 102, 0, .3), rgba(255, 102, 0, .3)); animation: backed-spin 5s linear infinite; }
-.backed .glass-button-tilt::before { content: ""; position: absolute; z-index: 0; inset: -3px; border-radius: 9999px; background: conic-gradient(from var(--spin), rgba(255, 102, 0, 0) 0%, rgba(255, 102, 0, 0) 26%, rgba(255, 102, 0, .85) 46%, #FFB36B 50%, rgba(255, 102, 0, 0) 53%, rgba(255, 102, 0, 0) 76%, rgba(255, 102, 0, .85) 96%, #FFB36B 100%); filter: blur(6px); opacity: .6; animation: backed-spin 5s linear infinite; pointer-events: none; }
-@keyframes backed-spin { to { --spin: 360deg; } }
+/* His pick 2026-12-21 ("holo", #5 of ten, after a day of the comet rim): the pill
+   is iridescent foil. The colour band starts in the middle and never leaves the
+   pill (his call: "not mundane start"); the white glint follows the cursor and
+   the band leans with it (the script after the hero), circling the edge when
+   left alone. */
+@property --holo-pos { syntax: "<percentage>"; inherits: false; initial-value: 43%; }
+.glass-button-wrap.backed { --border-width: 1px; --holo-x: 30%; --holo-y: 0px; --holo-lean: 0%; }
+.glass-button-wrap.backed .glass-button { background: radial-gradient(54px circle at var(--holo-x) var(--holo-y), rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 62%), repeating-linear-gradient(115deg, rgba(255, 255, 255, 0) 0 2.5px, rgba(255, 255, 255, .16) 2.5px 3.5px), linear-gradient(115deg, #FF5A00 0%, #FF7A0F 16%, #FFA42E 28%, #FFD27A 35%, #FFF0C4 39%, #FF9BB0 42.5%, #C9A6FF 45.5%, #8FE6FF 48.5%, #FFF0C4 52%, #FFC24D 57%, #FF8A1A 68%, #FF5A00 84%, #FF7A0F 100%) calc(var(--holo-pos) + var(--holo-lean)) 0 / 270% 100%; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -2px 3px rgba(150, 50, 0, .22), 0 1px 2px rgba(120, 40, 0, .35), 0 7px 18px -6px rgba(255, 102, 0, .65); animation: backed-holo 11s ease-in-out infinite; }
+@keyframes backed-holo { 0%, 100% { --holo-pos: 43%; } 25% { --holo-pos: 60%; } 75% { --holo-pos: 26%; } }
+.backed .glass-button::after { background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .25) 50%, rgba(150, 50, 0, .45)); box-shadow: none; }
+.backed .glass-button-text { color: #2B1300; text-shadow: 0 1px 0 rgba(255, 255, 255, .45); }
+.backed .glass-button-text::after { display: none; }
+.backed .glass-button-shadow { display: none; }
 .backed__k { white-space: nowrap; }
-.backed__yc { color: #FF6600; background: linear-gradient(180deg, #FF8A2E 10%, #FF5A00 60%, #E64800 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.backed__yc { color: #2B1300; }
 @media (max-aspect-ratio: 13/10) and (max-width: 600px) {
     .hero--card .backed .glass-button-text { min-height: 32px; padding: 0 11px; font-size: 11.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .backed .glass-button::after, .backed .glass-button-tilt::before { animation: none; }
+    .glass-button-wrap.backed .glass-button { animation: none; }
 }
 /* Investors, measured off etched.com (2026-11-24): a 17px line at 70% ink, then
    a block 4% darker than the page at half strength, the marks in one ink,
