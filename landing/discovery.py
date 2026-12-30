@@ -71,7 +71,7 @@ IN_LINE = [
 # PUBLIC_COMPANY["founders"], so the page and the structured data cannot disagree.
 TEAM = [
     {"name": "Husan Mavlonov", "photo": "husan-mavlonov",
-     "past": {"label": "Studied at", "logos": [
+     "past": {"label": "Ex-researcher at", "logos": [
          {"name": "University of Michigan", "logo": "img/team/umich.png", "width": 720, "height": 139},
          {"name": "Shanghai Jiao Tong University", "logo": "img/team/sjtu.png", "width": 200, "height": 200, "seal": True},
          {"name": "Çanakkale Onsekiz Mart University", "logo": "img/team/comu.png", "width": 288, "height": 287, "seal": True}]},
