@@ -4,7 +4,8 @@
         <svg viewBox="0 0 20 64" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="currentColor"/><circle cx="10" cy="32" r="7" fill="#FF5A1F"/><circle cx="10" cy="54" r="7" fill="currentColor"/></svg>
     </a>
     <nav class="topbar__end">
-        <a href="{% url 'careers' %}" class="navlink"{% if page == 'careers' %} aria-current="page"{% endif %}>Careers</a>
+        {# Husan's call (2026-12-30): Team instead of Careers; careers is in the footer and at the end of /team/ #}
+        <a href="{% url 'team' %}" class="navlink"{% if page == 'team' %} aria-current="page"{% endif %}>Team</a>
         {# Husan's call: "Test our product" sits under the hero film, and the blog took its place up here #}
         <a href="{% url 'blog' %}" class="glass-button-wrap glass-button-wrap--nav">
             <span class="glass-button-tilt">
