@@ -408,7 +408,9 @@ class SiteTests(SimpleTestCase):
             self.assertIn(f"img/team/{name}-720", page)
         self.assertIn('<p class="founder__role">Co-founder and CEO</p>', page)
         self.assertIn('<p class="founder__role">Co-founder and CTO</p>', page)
-        self.assertIn("img/team/nvidia.png", page)
+        for logo in ("nvidia", "umich", "sjtu", "comu"):
+            self.assertIn(f"img/team/{logo}.png", page)
+        self.assertIn("https://x.com/MavlonovHusan", page.split("</head>", 1)[1])
         self.assertNotIn("founder__bio", page)
         self.assertIn('href="/team/"', self.client.get("/").content.decode())
 
