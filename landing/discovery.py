@@ -71,10 +71,9 @@ IN_LINE = [
 # PUBLIC_COMPANY["founders"], so the page and the structured data cannot disagree.
 TEAM = [
     {"name": "Husan Mavlonov", "photo": "husan-mavlonov",
-     "bio": "Husan is a hardware researcher with 3+ years of experience in electronics manufacturing and batteries who scaled global factory ops across Uzbekistan, Türkiye, China, and the USA.",
      "links": [{"label": "LinkedIn", "url": "https://www.linkedin.com/in/husan-mavlonov"}, {"label": "Website", "url": "https://husanmavlonov.com/"}]},
     {"name": "Hasan Mavlonov", "photo": "hasan-mavlonov",
-     "bio": "Hasan is ex-NVIDIA. He is building a personality layer for AI, after publishing over 10 research papers on it. He also built an AI question-generation pipeline for a government education platform with 60k+ students.",
+     "ex": {"name": "NVIDIA", "logo": "img/team/nvidia.png", "width": 576, "height": 116},
      "links": [{"label": "X", "url": "https://x.com/HasanMavlonovX"}, {"label": "Website", "url": "https://hasanmavlonov.com/"}]},
 ]
 

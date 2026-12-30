@@ -31,8 +31,8 @@
                     <h2 class="founder__name">{{ person.name }}</h2>
                     <p class="founder__role">{{ person.role }}</p>
                     <p class="founder__links">{% for link in person.links %}<a class="link" href="{{ link.url }}" target="_blank" rel="noopener" aria-label="{{ person.name }}, {{ link.label }}">{{ link.label }}</a>{% endfor %}</p>
+                    {% if person.ex %}<p class="founder__ex">Ex<img class="founder__logo" src="{% static person.ex.logo %}?v={{ asset_v }}" width="{{ person.ex.width }}" height="{{ person.ex.height }}" alt="{{ person.ex.name }}" decoding="async"></p>{% endif %}
                 </div>
-                <p class="founder__bio">{{ person.bio }}</p>
             </li>
             {% endfor %}
         </ul>

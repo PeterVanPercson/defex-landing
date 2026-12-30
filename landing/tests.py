@@ -408,7 +408,8 @@ class SiteTests(SimpleTestCase):
             self.assertIn(f"img/team/{name}-720", page)
         self.assertIn('<p class="founder__role">Co-founder and CEO</p>', page)
         self.assertIn('<p class="founder__role">Co-founder and CTO</p>', page)
-        self.assertIn("Hasan is ex-NVIDIA.", page)
+        self.assertIn("img/team/nvidia.png", page)
+        self.assertNotIn("founder__bio", page)
         self.assertIn('href="/team/"', self.client.get("/").content.decode())
 
     def test_why_us_page(self):

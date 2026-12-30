@@ -305,8 +305,8 @@ body:has(.hero) .topbar { transition: background .25s ease, color .25s ease, box
 
 /* Founding team: the two founders on graph paper, down the middle of the
    sheet: the title, the line about the two of them, then the pair side by
-   side. Each founder is a subgrid of the pair's three rows, so both names
-   and both bios start on shared lines whatever the text above them. The
+   side. Each founder is a subgrid of the pair's two rows, so both names
+   start on a shared line whatever the text above them. The
    paper under it all is ruled at a 10px pitch; static/js/gridpulse.js inks
    its cells where the pointer passes. The hairlines are faint on their own
    so a lit cell keeps its full weight, and the field fades out at the
@@ -321,8 +321,8 @@ body:has(.hero) .topbar { transition: background .25s ease, color .25s ease, box
 .gridpulse canvas { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
 .team__title, .team__lead, .founder { text-align: center; }
 .team__lead { margin-top: 22px; max-width: 44ch; font: 400 18px/1.6 var(--mono); color: var(--ink-soft); }
-.founders { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); grid-template-rows: repeat(3, auto); justify-content: center; column-gap: clamp(32px, 4vw, 64px); align-self: stretch; margin-top: clamp(48px, 8vh, 80px); list-style: none; }
-.founder { grid-row: 1 / 4; display: grid; grid-template-rows: subgrid; min-width: 0; }
+.founders { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); grid-template-rows: repeat(2, auto); justify-content: center; column-gap: clamp(32px, 4vw, 64px); align-self: stretch; margin-top: clamp(48px, 8vh, 80px); list-style: none; }
+.founder { grid-row: 1 / 3; display: grid; grid-template-rows: subgrid; min-width: 0; }
 .reveal .founder:nth-child(2) { transition-delay: .1s; }
 /* A print on the paper: square corners, no frame, no shadow; the grey holds
    the space while it loads. Under the pointer the print develops: the colour
@@ -349,11 +349,8 @@ body:has(.hero) .topbar { transition: background .25s ease, color .25s ease, box
 .founder__id { margin-top: 26px; min-width: 0; }
 .founder__name { font-size: clamp(24px, 2.3vw, 30px); line-height: 1.1; }
 .founder__role { margin-top: 10px; font: 400 13.5px/1.4 var(--mono); letter-spacing: .04em; color: var(--mute); }
-.founder__bio strong { color: var(--ink); font-weight: 500; }
-.founder__bio { margin-top: 16px; max-width: 46ch; font: 400 18px/1.6 var(--mono); color: var(--ink-soft); }
 /* On a phone the two portraits stand side by side as a pair, each with its
-   name under it, and the bios run full width below: each bio opens with the
-   founder's name. The portraits stay small enough to be sharp. */
+   name under it. The portraits stay small enough to be sharp. */
 @media (max-width: 719px) {
     .founders { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; column-gap: 14px; }
     .founder { display: contents; }
@@ -361,9 +358,6 @@ body:has(.hero) .topbar { transition: background .25s ease, color .25s ease, box
     .founders .founder__id { grid-row: 2; margin-top: 16px; }
     .founders .founder__name { font-size: 19px; }
     .founders .founder__role { margin-top: 7px; }
-    .founders .founder__bio { grid-column: 1 / -1; margin-top: 22px; }
-    .founder:nth-child(1) .founder__bio { grid-row: 3; margin-top: 28px; }
-    .founder:nth-child(2) .founder__bio { grid-row: 4; }
 }
 
 .band__note { margin-top: 32px; font: 400 18px/1.6 var(--mono); color: var(--mute); }
@@ -2111,5 +2105,18 @@ section.backers { scroll-margin-top: 33vh; }
 .teampage .team__title { font-family: var(--serif); font-size: clamp(38px, 6vw, 68px); line-height: 1.08; }
 .teampage .team__lead { text-wrap: balance; }
 .founder__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-top: 12px; font: 400 16px/1.5 var(--text); color: var(--ink-soft); }
-.teampage .founder__bio { justify-self: center; text-wrap: pretty; }
 .teampage__join { display: flex; flex-direction: column; align-items: center; gap: 28px; margin-top: clamp(88px, 14vh, 150px); text-align: center; }
+/* where a founder worked before: the logo is grey until the pointer is on the
+   founder, and takes its colour together with the portrait */
+.founder__ex { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 20px; font: 400 16px/1 var(--text); color: var(--mute); }
+.founder__logo { display: block; width: 104px; height: auto; filter: grayscale(1) contrast(.82); opacity: .62; transition: filter .6s ease, opacity .6s ease; }
+.founder:hover .founder__logo { filter: none; opacity: 1; }
+@media (hover: none) {
+    @supports (animation-timeline: view()) {
+        .founder__logo { animation: develop-logo linear both; animation-timeline: view(); }
+    }
+}
+@keyframes develop-logo { 0%, 28% { filter: grayscale(1) contrast(.82); opacity: .62; } 42%, 62% { filter: none; opacity: 1; } 76%, 100% { filter: grayscale(1) contrast(.82); opacity: .62; } }
+@media (prefers-reduced-motion: reduce) {
+    .founder__logo { animation: none; transition-duration: .3s; }
+}
