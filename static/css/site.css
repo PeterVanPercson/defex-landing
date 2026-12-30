@@ -303,63 +303,14 @@ body:has(.hero) .topbar { transition: background .25s ease, color .25s ease, box
 .inline--dark .roll__i:hover .roll__logo[data-opaque] { filter: url(#roll-ink-light); }
 .wy-proof { padding-bottom: clamp(64px, 10vh, 110px); }
 
-/* Founding team: the two founders on graph paper, down the middle of the
-   sheet: the title, the line about the two of them, then the pair side by
-   side. Each founder is a subgrid of the pair's two rows, so both names
-   start on a shared line whatever the text above them. The
-   paper under it all is ruled at a 10px pitch; static/js/gridpulse.js inks
-   its cells where the pointer passes. The hairlines are faint on their own
-   so a lit cell keeps its full weight, and the field fades out at the
-   sheet's top and bottom edges rather than ending in a line. */
-.team { display: flex; flex-direction: column; align-items: center; }
-.team > :not(.gridpulse) { position: relative; z-index: 1; }
+/* Graph paper ruled at a 10px pitch; static/js/gridpulse.js inks its cells
+   where the pointer passes, and the field fades out at its top and bottom. */
 .gridpulse { --gp-cell: 10px; --gp-line: rgba(11, 13, 16, .05); position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; color: var(--ink); contain: strict; }
 /* The mask is on the hairlines alone. Over the canvas it would be composited
    again on every frame the cells move; the cells fade at the edges in JS. */
 .gridpulse::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(to right, var(--gp-line) 1px, transparent 1px), linear-gradient(to bottom, var(--gp-line) 1px, transparent 1px); background-size: var(--gp-cell) var(--gp-cell); -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent); }
 /* its own layer, so a changing cell never repaints the copy over it */
 .gridpulse canvas { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
-.team__title, .team__lead, .founder { text-align: center; }
-.team__lead { margin-top: 22px; max-width: 44ch; font: 400 18px/1.6 var(--mono); color: var(--ink-soft); }
-.founders { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); grid-template-rows: repeat(2, auto); justify-content: center; column-gap: clamp(32px, 4vw, 64px); align-self: stretch; margin-top: clamp(48px, 8vh, 80px); list-style: none; }
-.founder { grid-row: 1 / 3; display: grid; grid-template-rows: subgrid; min-width: 0; }
-.reveal .founder:nth-child(2) { transition-delay: .1s; }
-/* A print on the paper: square corners, no frame, no shadow; the grey holds
-   the space while it loads. Under the pointer the print develops: the colour
-   copy, graded to exactly the same tones, fades in over the black and white.
-   Nothing scales: a photo drawn at 104% is a resampled, softer photo. On a
-   screen with no pointer the colour comes up as the portrait crosses the
-   middle of the screen instead. */
-/* clip, not hidden: hidden would make the frame a scroll container, and the
-   scroll-driven colour below would then track the frame, not the page */
-.founder__frame { position: relative; overflow: hidden; overflow: clip; background: var(--reset); }
-.founder__photo, .founder__color { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: opacity .6s ease; }
-.founder__color { position: absolute; inset: 0; height: 100%; opacity: 0; }
-:is(.founder, .face):hover .founder__color { opacity: 1; }
-@media (hover: none) {
-    @supports (animation-timeline: view()) {
-        .founder__color { animation: develop linear both; animation-timeline: view(); }
-    }
-}
-@keyframes develop { 0%, 28% { opacity: 0; } 42%, 62% { opacity: 1; } 76%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
-    .founder__photo, .founder__color { transition: opacity .3s ease; }
-    .founder__color { animation: none; }
-}
-.founder__id { margin-top: 26px; min-width: 0; }
-.founder__name { font-size: clamp(24px, 2.3vw, 30px); line-height: 1.1; }
-.founder__role { margin-top: 10px; font: 400 13.5px/1.4 var(--mono); letter-spacing: .04em; color: var(--mute); }
-/* On a phone the two portraits stand side by side as a pair, each with its
-   name under it. The portraits stay small enough to be sharp. */
-@media (max-width: 719px) {
-    .founders { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; column-gap: 14px; }
-    .founder { display: contents; }
-    .founders .founder__frame { grid-row: 1; }
-    .founders .founder__id { grid-row: 2; margin-top: 16px; }
-    .founders .founder__name { font-size: 19px; }
-    .founders .founder__role { margin-top: 7px; }
-}
-
 .band__note { margin-top: 32px; font: 400 18px/1.6 var(--mono); color: var(--mute); }
 
 /* The closing block runs full bleed so the dark reaches both edges; the column
@@ -2100,23 +2051,64 @@ section.backers { scroll-margin-top: 33vh; }
     .art__nest { stroke-dashoffset: 0; }
 }
 
-/* /team/: the founders on the plain page paper, down the middle */
-.teampage { padding-block: clamp(56px, 10vh, 108px) clamp(96px, 14vh, 160px); }
-.teampage .team__title { font-family: var(--serif); font-size: clamp(38px, 6vw, 68px); line-height: 1.08; }
-.teampage .team__lead { text-wrap: balance; }
-.founder__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-top: 12px; font: 400 16px/1.5 var(--text); color: var(--ink-soft); }
-.teampage__join { display: flex; flex-direction: column; align-items: center; gap: 28px; margin-top: clamp(88px, 14vh, 150px); text-align: center; }
-/* where a founder worked before: the logo is grey until the pointer is on the
-   founder, and takes its colour together with the portrait */
-.founder__ex { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 20px; font: 400 16px/1 var(--text); color: var(--mute); }
-.founder__logo { display: block; width: 104px; height: auto; filter: grayscale(1) contrast(.82); opacity: .62; transition: filter .6s ease, opacity .6s ease; }
+/* /team/ (his references, 2026-12-30: Shepherd's team section for the order of
+   things, Sequoia's team page for the hairlines). The title and its line share
+   a baseline; under them three equal cells, the third one open for whoever
+   joins. The hairlines stop short of each other at the corners. */
+.teampage { max-width: calc(var(--measure) + 2 * var(--pad)); padding-block: clamp(48px, 9vh, 96px) clamp(80px, 12vh, 140px); }
+.team__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 18px 48px; }
+.team__title { font-family: var(--serif); font-size: clamp(40px, 5.6vw, 72px); font-weight: 400; line-height: 1.08; letter-spacing: -.012em; }
+.team__lead { max-width: 34ch; font: 400 clamp(19px, 1.7vw, 23px)/1.45 var(--text); color: var(--ink-soft); text-wrap: balance; }
+.founders { --cell: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: clamp(40px, 7vh, 72px) calc(var(--cell) * -1) 0; list-style: none; }
+.founder { min-width: 0; }
+.founder__frame { position: relative; padding: var(--cell); }
+.founder__frame::before { content: ""; position: absolute; inset: 0 var(--cell); border-block: 1px solid var(--rule); pointer-events: none; }
+.founder__frame::after { content: ""; position: absolute; inset: var(--cell) 0; border-left: 1px solid var(--rule); pointer-events: none; }
+.founder:last-child .founder__frame::after { border-right: 1px solid var(--rule); }
+/* The print is grey; under the pointer the colour copy, graded to the same
+   tones, fades in over it. Nothing scales: a scaled photo is a softer photo.
+   With no pointer the colour comes up as the portrait crosses the middle of
+   the screen. clip, not hidden: hidden would make this a scroll container and
+   the scroll-driven colour would track it instead of the page. */
+.founder__print { position: relative; aspect-ratio: 1; overflow: hidden; overflow: clip; background: var(--reset); }
+.founder__photo, .founder__color { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.founder__color { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
+.founder:hover .founder__color { opacity: 1; }
+.founder__id { padding: 22px var(--cell) 0; }
+.founder__role { font: 400 16px/1.4 var(--text); color: var(--ink-soft); }
+.founder__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 6px; }
+.founder__name { font-size: clamp(25px, 2.3vw, 31px); line-height: 1.15; }
+.founder__links { display: flex; gap: 4px; }
+.founder__a { display: grid; place-items: center; width: 32px; height: 32px; color: var(--mute); transition: color .2s ease; }
+.founder__a:hover { color: var(--ink); }
+.founder__a svg { width: 19px; height: 19px; fill: currentColor; }
+.founder__a .founder__globe { fill: none; stroke: currentColor; stroke-width: 1.7; }
+.founder__past { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--rule); }
+.founder__k { font: 400 15px/1.4 var(--text); color: var(--mute); }
+.founder__logo { display: block; width: 138px; height: auto; margin-top: 14px; filter: grayscale(1) contrast(.82); opacity: .62; transition: filter .6s ease, opacity .6s ease; }
 .founder:hover .founder__logo { filter: none; opacity: 1; }
+.founder__open { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; aspect-ratio: 1; text-align: center; }
+.founder__join { font-size: clamp(30px, 3vw, 42px); font-weight: 400; line-height: 1.1; }
 @media (hover: none) {
     @supports (animation-timeline: view()) {
+        .founder__color { animation: develop linear both; animation-timeline: view(); }
         .founder__logo { animation: develop-logo linear both; animation-timeline: view(); }
     }
 }
-@keyframes develop-logo { 0%, 28% { filter: grayscale(1) contrast(.82); opacity: .62; } 42%, 62% { filter: none; opacity: 1; } 76%, 100% { filter: grayscale(1) contrast(.82); opacity: .62; } }
+@keyframes develop { 0%, 28% { opacity: 0; } 42%, 62% { opacity: 1; } 76%, 100% { opacity: 0; } }
+@keyframes develop-logo { 0%, 22% { filter: grayscale(1) contrast(.82); opacity: .62; } 36%, 72% { filter: none; opacity: 1; } 88%, 100% { filter: grayscale(1) contrast(.82); opacity: .62; } }
+/* two founders side by side, the open cell across the row under them */
+@media (max-width: 959px) {
+    .founders { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
+    .founder--open { grid-column: 1 / -1; }
+    .founder__open { aspect-ratio: auto; min-height: 260px; }
+    .founder:nth-child(2) .founder__frame::after { border-right: 1px solid var(--rule); }
+}
+@media (max-width: 599px) {
+    .founders { --cell: 12px; grid-template-columns: minmax(0, 1fr); }
+    .founder__frame::after { border-right: 1px solid var(--rule); }
+    .founder__open { min-height: 220px; }
+}
 @media (prefers-reduced-motion: reduce) {
-    .founder__logo { animation: none; transition-duration: .3s; }
+    .founder__color, .founder__logo { animation: none; transition-duration: .3s; }
 }
