@@ -401,14 +401,14 @@ class SiteTests(SimpleTestCase):
             self.assertNotIn('id="founders"', page)
 
     def test_team_page(self):
-        """His ask, 2026-12-30: the founders get a page of their own. Husan is
-        "Co-founder", never CEO, in the text and in the structured data."""
+        """His ask, 2026-12-30: the founders get a page of their own, with
+        Husan as co-founder and CEO and Hasan as co-founder and CTO, ex-NVIDIA."""
         page = self.client.get("/team/").content.decode()
         for name in ("husan-mavlonov", "hasan-mavlonov"):
             self.assertIn(f"img/team/{name}-720", page)
-        self.assertIn('<p class="founder__role">Co-founder</p>', page)
-        self.assertIn('<p class="founder__role">Co-founder and CTO, ex-NVIDIA</p>', page)
-        self.assertNotIn("CEO", page)
+        self.assertIn('<p class="founder__role">Co-founder and CEO</p>', page)
+        self.assertIn('<p class="founder__role">Co-founder and CTO</p>', page)
+        self.assertIn("Hasan is ex-NVIDIA.", page)
         self.assertIn('href="/team/"', self.client.get("/").content.decode())
 
     def test_why_us_page(self):
@@ -1015,7 +1015,7 @@ class StoryCopyTests(SimpleTestCase):
         post = self.client.get(f"/blog/{slug}/")
         self.assertEqual(post.status_code, 200)
         self.assertContains(post, '<meta name="robots" content="noindex">')
-        self.assertContains(post, "Co-founder of Defex, building robots that plug in connectors and check every connection.")
+        self.assertContains(post, "Co-founder and CEO of Defex, building robots that plug in connectors and check every connection.")
         self.assertNotContains(self.client.get("/blog/the-ai-inference-revolution-is-here/"), 'name="robots" content="noindex"')
         for entry in POSTS + UNLISTED_POSTS:
             self.assertNotRegex(entry["keywords"].lower(), r"assembl|self-teach")

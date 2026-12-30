@@ -29,7 +29,7 @@
                 </div>
                 <div class="founder__id">
                     <h2 class="founder__name">{{ person.name }}</h2>
-                    <p class="founder__role">{{ person.role }}{% if person.past %}, {{ person.past }}{% endif %}</p>
+                    <p class="founder__role">{{ person.role }}</p>
                     <p class="founder__links">{% for link in person.links %}<a class="link" href="{{ link.url }}" target="_blank" rel="noopener" aria-label="{{ person.name }}, {{ link.label }}">{{ link.label }}</a>{% endfor %}</p>
                 </div>
                 <p class="founder__bio">{{ person.bio }}</p>

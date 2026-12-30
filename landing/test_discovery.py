@@ -126,7 +126,7 @@ class DiscoverabilityTests(SimpleTestCase):
         for path in ("/", "/careers/", "/why-us/", "/team/", "/blog/", "/blog/the-cost-of-the-next-attempt/", "/llms.txt"):
             page = self.get_page(path)
             self.assertIsNone(re.search(r"(?<![Cc]o-)(?<![Cc]o)\b[Ff]ounder (of|and|&|profile)", page), path)
-        self.assertIn("Co-founder of Defex", self.get_page("/blog/the-cost-of-the-next-attempt/"))
+        self.assertIn("Co-founder and CEO of Defex", self.get_page("/blog/the-cost-of-the-next-attempt/"))
 
     def test_job_posting_is_on_its_own_page_not_the_listing(self):
         listing = self.graphs(self.get_page("/careers/"))

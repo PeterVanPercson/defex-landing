@@ -37,7 +37,7 @@ PUBLIC_COMPANY = {
         "definition": "Factories that paid to be first in line.",
     },
     "founders": [
-        {"name": "Husan Mavlonov", "role": "Co-founder", "id": "https://husanmavlonov.com/#person", "url": "https://husanmavlonov.com/", "same_as": ["https://www.linkedin.com/in/husan-mavlonov", "https://github.com/PeterVanPercson", "https://x.com/MavlonovHusan"], "bio": "Hardware researcher with more than three years in electronics manufacturing and batteries, with factory operations experience across Uzbekistan, Turkiye, China and the United States."},
+        {"name": "Husan Mavlonov", "role": "Co-founder and CEO", "id": "https://husanmavlonov.com/#person", "url": "https://husanmavlonov.com/", "same_as": ["https://www.linkedin.com/in/husan-mavlonov", "https://github.com/PeterVanPercson", "https://x.com/MavlonovHusan"], "bio": "Hardware researcher with more than three years in electronics manufacturing and batteries, with factory operations experience across Uzbekistan, Turkiye, China and the United States."},
         {"name": "Hasan Mavlonov", "role": "Co-founder and CTO", "id": CANONICAL_ORIGIN + "/#hasan-mavlonov", "url": "https://hasanmavlonov.com/", "same_as": ["https://github.com/hasan-mavlonov", "https://x.com/HasanMavlonovX", "https://www.instagram.com/hasanmavlonov_/"], "bio": "Building a personality layer for AI, after publishing more than 10 research papers on it. Built an AI question-generation pipeline for a government education platform with more than 60,000 students."},
     ],
     "contact": "team@defexrobotics.com",
@@ -73,8 +73,8 @@ TEAM = [
     {"name": "Husan Mavlonov", "photo": "husan-mavlonov",
      "bio": "Husan is a hardware researcher with 3+ years of experience in electronics manufacturing and batteries who scaled global factory ops across Uzbekistan, Türkiye, China, and the USA.",
      "links": [{"label": "LinkedIn", "url": "https://www.linkedin.com/in/husan-mavlonov"}, {"label": "Website", "url": "https://husanmavlonov.com/"}]},
-    {"name": "Hasan Mavlonov", "photo": "hasan-mavlonov", "past": "ex-NVIDIA",
-     "bio": "Hasan is building a personality layer for AI, after publishing over 10 research papers on it. He also built an AI question-generation pipeline for a government education platform with 60k+ students.",
+    {"name": "Hasan Mavlonov", "photo": "hasan-mavlonov",
+     "bio": "Hasan is ex-NVIDIA. He is building a personality layer for AI, after publishing over 10 research papers on it. He also built an AI question-generation pipeline for a government education platform with 60k+ students.",
      "links": [{"label": "X", "url": "https://x.com/HasanMavlonovX"}, {"label": "Website", "url": "https://hasanmavlonov.com/"}]},
 ]
 
