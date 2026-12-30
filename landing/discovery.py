@@ -75,11 +75,11 @@ TEAM = [
          {"name": "University of Michigan", "logo": "img/team/umich.png", "width": 720, "height": 139},
          {"name": "Shanghai Jiao Tong University", "logo": "img/team/sjtu.png", "width": 200, "height": 200, "seal": True},
          {"name": "Çanakkale Onsekiz Mart University", "logo": "img/team/comu.png", "width": 288, "height": 287, "seal": True}]},
-     "links": [{"label": "LinkedIn", "url": "https://www.linkedin.com/in/husan-mavlonov"}, {"label": "X", "url": "https://x.com/MavlonovHusan"}, {"label": "Website", "url": "https://husanmavlonov.com/"}]},
+     "links": [{"label": "LinkedIn", "url": "https://www.linkedin.com/in/husan-mavlonov"}, {"label": "X", "url": "https://x.com/MavlonovHusan"}]},
     {"name": "Hasan Mavlonov", "photo": "hasan-mavlonov",
      "past": {"label": "Previously at", "logos": [
          {"name": "NVIDIA", "logo": "img/team/nvidia.png", "width": 576, "height": 116}]},
-     "links": [{"label": "X", "url": "https://x.com/HasanMavlonovX"}, {"label": "Website", "url": "https://hasanmavlonov.com/"}]},
+     "links": [{"label": "LinkedIn", "url": "https://www.linkedin.com/in/hasanmavlonov"}, {"label": "X", "url": "https://x.com/HasanMavlonovX"}]},
 ]
 
 # Kept out of PUBLIC_COMPANY on purpose: that dict is dumped whole into /company.json.

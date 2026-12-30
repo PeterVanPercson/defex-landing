@@ -410,7 +410,12 @@ class SiteTests(SimpleTestCase):
         self.assertIn('<p class="founder__role">Co-founder and CTO</p>', page)
         for logo in ("nvidia", "umich", "sjtu", "comu"):
             self.assertIn(f"img/team/{logo}.png", page)
-        self.assertIn("https://x.com/MavlonovHusan", page.split("</head>", 1)[1])
+        body = page.split("</head>", 1)[1]
+        # his call, 2026-12-30: "remove websites, just linkedin and x"
+        for url in ("https://www.linkedin.com/in/husan-mavlonov", "https://x.com/MavlonovHusan",
+                    "https://www.linkedin.com/in/hasanmavlonov", "https://x.com/HasanMavlonovX"):
+            self.assertIn(f'class="founder__a" href="{url}"', body)
+        self.assertEqual(body.count('class="founder__a"'), 4)
         self.assertNotIn("founder__bio", page)
         self.assertIn('href="/team/"', self.client.get("/").content.decode())
 

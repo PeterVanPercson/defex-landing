@@ -2053,45 +2053,50 @@ section.backers { scroll-margin-top: 33vh; }
 
 /* /team/ (his references, 2026-12-30: Shepherd's team section for the order of
    things, Sequoia's team page for the hairlines). The title and its line share
-   a baseline; under them three equal cells, the third one open for whoever
-   joins. The hairlines stop short of each other at the corners. */
+   a baseline; under them a row of four columns: a founder in each of the first
+   two, the open cell across the other two. Each cell is a subgrid of the row's
+   two tracks (the frame, then the words), so every frame is as tall as the
+   portraits. The hairlines stop short of each other at the corners. */
 .teampage { max-width: calc(var(--measure) + 2 * var(--pad)); padding-block: clamp(48px, 9vh, 96px) clamp(80px, 12vh, 140px); }
-.team__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 18px 48px; }
-.team__title { font-family: var(--serif); font-size: clamp(40px, 5.6vw, 72px); font-weight: 400; line-height: 1.08; letter-spacing: -.012em; }
-.team__lead { max-width: 34ch; font: 400 clamp(19px, 1.7vw, 23px)/1.45 var(--text); color: var(--ink-soft); text-wrap: balance; }
-.founders { --cell: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: clamp(40px, 7vh, 72px) calc(var(--cell) * -1) 0; list-style: none; }
-.founder { min-width: 0; }
+.team__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 14px 48px; }
+.team__title { font-family: var(--serif); font-size: clamp(34px, 4.4vw, 56px); font-weight: 400; line-height: 1.08; letter-spacing: -.012em; }
+.team__lead { max-width: 36ch; font: 400 clamp(17px, 1.45vw, 20px)/1.45 var(--text); color: var(--ink-soft); text-wrap: balance; }
+.founders { --cell: 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto; margin: clamp(36px, 6vh, 64px) calc(var(--cell) * -1) 0; list-style: none; }
+/* its one column is the track's width, never its content's: the logo row shrinks to fit it */
+.founder { display: grid; grid-row: span 2; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.founder--open { grid-column: span 2; }
 .founder__frame { position: relative; padding: var(--cell); }
+.founder--open .founder__frame { display: grid; }
 .founder__frame::before { content: ""; position: absolute; inset: 0 var(--cell); border-block: 1px solid var(--rule); pointer-events: none; }
 .founder__frame::after { content: ""; position: absolute; inset: var(--cell) 0; border-left: 1px solid var(--rule); pointer-events: none; }
 .founder:last-child .founder__frame::after { border-right: 1px solid var(--rule); }
-/* The print is grey; under the pointer the colour copy, graded to the same
-   tones, fades in over it. Nothing scales: a scaled photo is a softer photo.
-   With no pointer the colour comes up as the portrait crosses the middle of
-   the screen. clip, not hidden: hidden would make this a scroll container and
-   the scroll-driven colour would track it instead of the page. */
-.founder__print { position: relative; aspect-ratio: 1; overflow: hidden; overflow: clip; background: var(--reset); }
-.founder__photo, .founder__color { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+/* The whole print, uncropped (his call: smaller, and more of the body). It is
+   grey; under the pointer the colour copy, graded to the same tones, fades in
+   over it. Nothing scales: a scaled photo is a softer photo. With no pointer
+   the colour comes up as the portrait crosses the middle of the screen. clip,
+   not hidden: hidden would make this a scroll container and the scroll-driven
+   colour would track it instead of the page. */
+.founder__print { position: relative; aspect-ratio: 4 / 5; overflow: hidden; overflow: clip; background: var(--reset); }
+.founder__photo, .founder__color { display: block; width: 100%; height: 100%; object-fit: cover; }
 .founder__color { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
 .founder:hover .founder__color { opacity: 1; }
-.founder__id { padding: 22px var(--cell) 0; }
-.founder__role { font: 400 16px/1.4 var(--text); color: var(--ink-soft); }
-.founder__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 6px; }
-.founder__name { font-size: clamp(25px, 2.3vw, 31px); line-height: 1.15; }
-.founder__links { display: flex; gap: 4px; }
-.founder__a { display: grid; place-items: center; width: 32px; height: 32px; color: var(--mute); transition: color .2s ease; }
+.founder__id { padding: 18px var(--cell) 0; }
+.founder__role { font: 400 15px/1.4 var(--text); color: var(--ink-soft); }
+.founder__row { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; margin-top: 4px; }
+.founder__name { font-size: clamp(20px, 1.9vw, 25px); line-height: 1.2; }
+.founder__links { display: flex; }
+/* the mark sits flush left in its box, so a row that wraps under the name starts on the name's edge */
+.founder__a { display: grid; place-items: center start; width: 30px; height: 32px; color: var(--mute); transition: color .2s ease; }
 .founder__a:hover { color: var(--ink); }
-.founder__a svg { width: 19px; height: 19px; fill: currentColor; }
-.founder__a .founder__globe { fill: none; stroke: currentColor; stroke-width: 1.7; }
-.founder__past { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--rule); }
-.founder__k { font: 400 15px/1.4 var(--text); color: var(--mute); }
-.founder__logos { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; min-height: 52px; margin-top: 10px; }
-.founder__logo--seal { width: 52px; }
-.founder__logo:not(.founder__logo--seal) { width: 138px; }
-.founder__logo { display: block; height: auto; filter: grayscale(1) contrast(.82); opacity: .62; transition: filter .6s ease, opacity .6s ease; }
+.founder__a svg { width: 17px; height: 17px; fill: currentColor; }
+.founder__past { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.founder__k { font: 400 14px/1.4 var(--text); color: var(--mute); }
+.founder__logos { display: flex; align-items: center; gap: 10px 18px; min-height: 46px; margin-top: 8px; }
+.founder__logo { display: block; flex: 0 1 auto; min-width: 0; width: 124px; height: auto; filter: grayscale(1) contrast(.82); opacity: .62; transition: filter .6s ease, opacity .6s ease; }
+.founder__logo--seal { width: 46px; }
 .founder:hover .founder__logo { filter: none; opacity: 1; }
-.founder__open { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; aspect-ratio: 1; text-align: center; }
-.founder__join { font-size: clamp(30px, 3vw, 42px); font-weight: 400; line-height: 1.1; }
+.founder__open { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; min-height: 200px; text-align: center; }
+.founder__join { font-size: clamp(26px, 2.5vw, 34px); font-weight: 400; line-height: 1.1; }
 @media (hover: none) {
     @supports (animation-timeline: view()) {
         .founder__color { animation: develop linear both; animation-timeline: view(); }
@@ -2100,17 +2105,28 @@ section.backers { scroll-margin-top: 33vh; }
 }
 @keyframes develop { 0%, 28% { opacity: 0; } 42%, 62% { opacity: 1; } 76%, 100% { opacity: 0; } }
 @keyframes develop-logo { 0%, 22% { filter: grayscale(1) contrast(.82); opacity: .62; } 36%, 72% { filter: none; opacity: 1; } 88%, 100% { filter: grayscale(1) contrast(.82); opacity: .62; } }
-/* two founders side by side, the open cell across the row under them */
-@media (max-width: 959px) {
-    .founders { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
-    .founder--open { grid-column: 1 / -1; }
-    .founder__open { aspect-ratio: auto; min-height: 260px; }
-    .founder:nth-child(2) .founder__frame::after { border-right: 1px solid var(--rule); }
+/* before the logo row would shrink much, it goes to two lines: the wordmark over the seals */
+@media (max-width: 1099px) {
+    .founder__logos { display: grid; grid-template-columns: 46px minmax(0, 1fr); justify-items: start; gap: 10px 16px; }
+    .founder__logo:not(.founder__logo--seal) { grid-column: 1 / -1; }
 }
+/* three equal cells */
+@media (max-width: 959px) {
+    .founders { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .founder--open { grid-column: auto; }
+}
+/* a phone: the two founders side by side, the open cell across the row under them */
 @media (max-width: 599px) {
-    .founders { --cell: 12px; grid-template-columns: minmax(0, 1fr); }
-    .founder__frame::after { border-right: 1px solid var(--rule); }
-    .founder__open { min-height: 220px; }
+    .founders { --cell: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .founder--open { grid-column: 1 / -1; margin-top: 40px; }
+    .founder:nth-child(2) .founder__frame::after { border-right: 1px solid var(--rule); }
+    .founder__id { padding-top: 14px; }
+    .founder__role { font-size: 14px; }
+    .founder__name { font-size: 19px; }
+    .founder__logos { grid-template-columns: 40px minmax(0, 1fr); gap: 10px 14px; }
+    .founder__logo { width: 112px; }
+    .founder__logo--seal { width: 40px; }
+    .founder__open { min-height: 170px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .founder__color, .founder__logo { animation: none; transition-duration: .3s; }
