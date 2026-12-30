@@ -416,6 +416,9 @@ class SiteTests(SimpleTestCase):
                     "https://www.linkedin.com/in/hasanmavlonov", "https://x.com/HasanMavlonovX"):
             self.assertIn(f'class="founder__a" href="{url}"', body)
         self.assertEqual(body.count('class="founder__a"'), 4)
+        # his calls, 2026-12-30: no line under the title, no hiring cell beside the founders
+        for gone in ("twin brothers", "founder--open", "Build with us", "See open roles"):
+            self.assertNotIn(gone, page)
         self.assertNotIn("founder__bio", page)
         self.assertIn('href="/team/"', self.client.get("/").content.decode())
 

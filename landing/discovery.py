@@ -158,7 +158,7 @@ def team(request):
               for person in TEAM]
     return render(request, "landing/team.html", {
         "team": people,
-        "team_description": "Defex Robotics was founded by twin brothers Husan and Hasan Mavlonov, who have been building together for more than 20 years."})
+        "team_description": "The founding team of Defex Robotics: Husan Mavlonov, Co-founder and CEO, and Hasan Mavlonov, Co-founder and CTO."})
 
 
 @require_safe
