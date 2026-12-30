@@ -187,7 +187,7 @@ UNLISTED_POSTS = (
         "minutes": 9,
         "unlisted": True,
         "author": {"name": "Husan Mavlonov", "url": "https://husanmavlonov.com/", "site": "husanmavlonov.com",
-                   "bio": "Co-founder and CEO of Defex, building robots that plug in connectors and check every connection."},
+                   "bio": "Co-founder of Defex, building robots that plug in connectors and check every connection."},
         "keywords": "robot reset, acceptance test, connector testing, manufacturing robotics, defex",
     },
 )

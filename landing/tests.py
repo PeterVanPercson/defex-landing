@@ -400,6 +400,17 @@ class SiteTests(SimpleTestCase):
             self.assertNotIn('id="team"', page)
             self.assertNotIn('id="founders"', page)
 
+    def test_team_page(self):
+        """His ask, 2026-12-30: the founders get a page of their own. Husan is
+        "Co-founder", never CEO, in the text and in the structured data."""
+        page = self.client.get("/team/").content.decode()
+        for name in ("husan-mavlonov", "hasan-mavlonov"):
+            self.assertIn(f"img/team/{name}-720", page)
+        self.assertIn('<p class="founder__role">Co-founder</p>', page)
+        self.assertIn('<p class="founder__role">Co-founder and CTO</p>', page)
+        self.assertNotIn("CEO", page)
+        self.assertIn('href="/team/"', self.client.get("/").content.decode())
+
     def test_why_us_page(self):
         """The case for the robot, on its own dark page. It opens on WHY US
         (the Glyph Portal), speaks in short plain words, never says
@@ -849,7 +860,7 @@ class StoryCopyTests(SimpleTestCase):
     def public_paths(self):
         from landing.jobs import JOBS, job_path
         from landing.views import POSTS
-        paths = ["/", "/why-us/", "/prototype/", "/careers/", "/blog/", "/blog/feed.xml",
+        paths = ["/", "/why-us/", "/team/", "/prototype/", "/careers/", "/blog/", "/blog/feed.xml",
                  "/company.json", "/llms.txt", "/sitemap.xml",
                  "/privacy/", "/terms/", "/security/", "/cookies/"]
         paths += [job_path(job) for job in JOBS]
@@ -1004,7 +1015,7 @@ class StoryCopyTests(SimpleTestCase):
         post = self.client.get(f"/blog/{slug}/")
         self.assertEqual(post.status_code, 200)
         self.assertContains(post, '<meta name="robots" content="noindex">')
-        self.assertContains(post, "Co-founder and CEO of Defex, building robots that plug in connectors and check every connection.")
+        self.assertContains(post, "Co-founder of Defex, building robots that plug in connectors and check every connection.")
         self.assertNotContains(self.client.get("/blog/the-ai-inference-revolution-is-here/"), 'name="robots" content="noindex"')
         for entry in POSTS + UNLISTED_POSTS:
             self.assertNotRegex(entry["keywords"].lower(), r"assembl|self-teach")

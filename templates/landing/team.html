@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Team | Defex Robotics{% endblock %}
+{% block description %}{{ team_description }}{% endblock %}
+{% block page_name %}Team | Defex Robotics{% endblock %}
+{% block theme_color %}#F3EFE8{% endblock %}
+{% block color_scheme %}light{% endblock %}
+{% block og_title %}Team | Defex Robotics{% endblock %}
+{% block og_description %}{{ team_description }}{% endblock %}
+{% block twitter_title %}Team | Defex Robotics{% endblock %}
+{% block twitter_description %}{{ team_description }}{% endblock %}
+
+{% block content %}
+<a class="skip" href="#team">Skip to the team</a>
+
+{% include "landing/_topbar.html" with page='team' %}
+
+<main class="page teampage">
+    <section class="team" id="team" aria-labelledby="team-title">
+        <h1 class="team__title engraved" id="team-title">Founding team.</h1>
+        <p class="team__lead">Founded by twin brothers who&rsquo;ve been building together for more than 20&nbsp;years.</p>
+        <ul class="founders">
+            {% for person in team %}
+            <li class="founder">
+                <div class="founder__frame">
+                    <img class="founder__photo" src="{% static person.photo_720 %}?v={{ asset_v }}" srcset="{% static person.photo_360 %}?v={{ asset_v }} 360w, {% static person.photo_720 %}?v={{ asset_v }} 720w" sizes="(max-width: 719px) 46vw, 340px" width="720" height="900" alt="Portrait of {{ person.name }}" decoding="async">
+                    <img class="founder__color" src="{% static person.color_720 %}?v={{ asset_v }}" srcset="{% static person.color_360 %}?v={{ asset_v }} 360w, {% static person.color_720 %}?v={{ asset_v }} 720w" sizes="(max-width: 719px) 46vw, 340px" width="720" height="900" alt="" decoding="async">
+                </div>
+                <div class="founder__id">
+                    <h2 class="founder__name">{{ person.name }}</h2>
+                    <p class="founder__role">{{ person.role }}</p>
+                    <p class="founder__links">{% for link in person.links %}<a class="link" href="{{ link.url }}" target="_blank" rel="noopener" aria-label="{{ person.name }}, {{ link.label }}">{{ link.label }}</a>{% endfor %}</p>
+                </div>
+                <p class="founder__bio">{{ person.bio }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="teampage__join" aria-labelledby="join-title">
+        <h2 class="sechead__t engraved" id="join-title">Build with us.</h2>
+        <a class="cta" href="{% url 'careers' %}">See open roles</a>
+    </section>
+</main>
+
+{% include "landing/_footer.html" %}
+{% endblock %}
