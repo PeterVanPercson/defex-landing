@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Team | Defex Robotics{% endblock %}
+{% block description %}{{ team_description }}{% endblock %}
+{% block page_name %}Team | Defex Robotics{% endblock %}
+{% block theme_color %}#F3EFE8{% endblock %}
+{% block color_scheme %}light{% endblock %}
+{% block og_title %}Team | Defex Robotics{% endblock %}
+{% block og_description %}{{ team_description }}{% endblock %}
+{% block twitter_title %}Team | Defex Robotics{% endblock %}
+{% block twitter_description %}{{ team_description }}{% endblock %}
+
+{% block content %}
+<a class="skip" href="#team">Skip to the team</a>
+
+{% include "landing/_topbar.html" with page='team' %}
+
+<main class="page teampage">
+    <section class="team" id="team" aria-labelledby="team-title">
+        <div class="team__head">
+            <h1 class="team__title engraved" id="team-title">Founding team.</h1>
+            <p class="team__lead">Founded by twin brothers who&rsquo;ve been building together for more than 20&nbsp;years.</p>
+        </div>
+        <ul class="founders">
+            {% for person in team %}
+            <li class="founder">
+                <div class="founder__frame">
+                    <div class="founder__print">
+                        <img class="founder__photo" src="{% static person.photo_720 %}?v={{ asset_v }}" srcset="{% static person.photo_360 %}?v={{ asset_v }} 360w, {% static person.photo_720 %}?v={{ asset_v }} 720w" sizes="(max-width: 599px) 92vw, (max-width: 959px) 46vw, 400px" width="720" height="900" alt="Portrait of {{ person.name }}" decoding="async">
+                        <img class="founder__color" src="{% static person.color_720 %}?v={{ asset_v }}" srcset="{% static person.color_360 %}?v={{ asset_v }} 360w, {% static person.color_720 %}?v={{ asset_v }} 720w" sizes="(max-width: 599px) 92vw, (max-width: 959px) 46vw, 400px" width="720" height="900" alt="" decoding="async">
+                    </div>
+                </div>
+                <div class="founder__id">
+                    <p class="founder__role">{{ person.role }}</p>
+                    <div class="founder__row">
+                        <h2 class="founder__name">{{ person.name }}</h2>
+                        <p class="founder__links">{% for link in person.links %}<a class="founder__a" href="{{ link.url }}" target="_blank" rel="noopener" aria-label="{{ person.name }}, {{ link.label }}">{% if link.label == "LinkedIn" %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.83v1.54h.05c.53-1 1.84-1.84 3.78-1.84 4.04 0 4.84 2.5 4.84 5.76V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.32-1.96 2.69V21H9.5V9.75Z"/></svg>{% elif link.label == "X" %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.19L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43Z"/></svg>{% else %}<svg class="founder__globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.300 6.500-3.900 9c-2.600-2.500-3.900-5.500-3.900-9S9.400 5.500 12 3Z"/></svg>{% endif %}</a>{% endfor %}</p>
+                    </div>
+                    {% if person.past %}<div class="founder__past">
+                        <p class="founder__k">{{ person.past.label }}</p>
+                        <p class="founder__logos">{% for mark in person.past.logos %}<img class="founder__logo{% if mark.seal %} founder__logo--seal{% endif %}" src="{% static mark.logo %}?v={{ asset_v }}" width="{{ mark.width }}" height="{{ mark.height }}" alt="{{ mark.name }}" decoding="async">{% endfor %}</p>
+                    </div>{% endif %}
+                </div>
+            </li>
+            {% endfor %}
+            <li class="founder founder--open">
+                <div class="founder__frame">
+                    <div class="founder__open">
+                        <h2 class="founder__join engraved">Build with us.</h2>
+                        <a class="cta" href="{% url 'careers' %}">See open roles</a>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </section>
+</main>
+
+{% include "landing/_footer.html" %}
+{% endblock %}

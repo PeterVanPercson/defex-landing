@@ -2,7 +2,7 @@ from django.templatetags.static import static
 from django.urls import path
 from django.views.generic import RedirectView
 
-from .discovery import company_json, llms_txt, robots, sitemap, why_us
+from .discovery import company_json, llms_txt, robots, sitemap, team, why_us
 from .feeds import BlogFeed
 from .indexing import indexnow_key
 from .pages import cookies, press_gone, privacy, security, security_txt, terms
@@ -14,6 +14,7 @@ urlpatterns = [
     path('company/', company_moved),
     path('company.json', company_json, name='company_json'),
     path('why-us/', why_us, name='why_us'),
+    path('team/', team, name='team'),
     path('indexnow-key.txt', indexnow_key, name='indexnow_key'),
     path('where-it-started/', where_it_started, name='where_it_started'),
     path('book/', book, name='book'),

@@ -400,6 +400,20 @@ class SiteTests(SimpleTestCase):
             self.assertNotIn('id="team"', page)
             self.assertNotIn('id="founders"', page)
 
+    def test_team_page(self):
+        """His ask, 2026-12-30: the founders get a page of their own, with
+        Husan as co-founder and CEO and Hasan as co-founder and CTO, ex-NVIDIA."""
+        page = self.client.get("/team/").content.decode()
+        for name in ("husan-mavlonov", "hasan-mavlonov"):
+            self.assertIn(f"img/team/{name}-720", page)
+        self.assertIn('<p class="founder__role">Co-founder and CEO</p>', page)
+        self.assertIn('<p class="founder__role">Co-founder and CTO</p>', page)
+        for logo in ("nvidia", "umich", "sjtu", "comu"):
+            self.assertIn(f"img/team/{logo}.png", page)
+        self.assertIn("https://x.com/MavlonovHusan", page.split("</head>", 1)[1])
+        self.assertNotIn("founder__bio", page)
+        self.assertIn('href="/team/"', self.client.get("/").content.decode())
+
     def test_why_us_page(self):
         """The case for the robot, on its own dark page. It opens on WHY US
         (the Glyph Portal), speaks in short plain words, never says
@@ -849,7 +863,7 @@ class StoryCopyTests(SimpleTestCase):
     def public_paths(self):
         from landing.jobs import JOBS, job_path
         from landing.views import POSTS
-        paths = ["/", "/why-us/", "/prototype/", "/careers/", "/blog/", "/blog/feed.xml",
+        paths = ["/", "/why-us/", "/team/", "/prototype/", "/careers/", "/blog/", "/blog/feed.xml",
                  "/company.json", "/llms.txt", "/sitemap.xml",
                  "/privacy/", "/terms/", "/security/", "/cookies/"]
         paths += [job_path(job) for job in JOBS]

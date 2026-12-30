@@ -67,6 +67,21 @@ IN_LINE = [
     {"name": "Texnopark", "logo": "img/factories/texnopark.webp", "width": 3719, "height": 577},
 ]
 
+# The people on /team/, in the order they stand. Names and roles come from
+# PUBLIC_COMPANY["founders"], so the page and the structured data cannot disagree.
+TEAM = [
+    {"name": "Husan Mavlonov", "photo": "husan-mavlonov",
+     "past": {"label": "Ex-researcher at", "logos": [
+         {"name": "University of Michigan", "logo": "img/team/umich.png", "width": 720, "height": 139},
+         {"name": "Shanghai Jiao Tong University", "logo": "img/team/sjtu.png", "width": 200, "height": 200, "seal": True},
+         {"name": "Çanakkale Onsekiz Mart University", "logo": "img/team/comu.png", "width": 288, "height": 287, "seal": True}]},
+     "links": [{"label": "LinkedIn", "url": "https://www.linkedin.com/in/husan-mavlonov"}, {"label": "X", "url": "https://x.com/MavlonovHusan"}, {"label": "Website", "url": "https://husanmavlonov.com/"}]},
+    {"name": "Hasan Mavlonov", "photo": "hasan-mavlonov",
+     "past": {"label": "Previously at", "logos": [
+         {"name": "NVIDIA", "logo": "img/team/nvidia.png", "width": 576, "height": 116}]},
+     "links": [{"label": "X", "url": "https://x.com/HasanMavlonovX"}, {"label": "Website", "url": "https://hasanmavlonov.com/"}]},
+]
+
 # Kept out of PUBLIC_COMPANY on purpose: that dict is dumped whole into /company.json.
 PRICING = {
     "robot": {"price": "$65,000", "what": "One robot, running your part on your floor.",
@@ -135,6 +150,18 @@ def why_us(request):
 
 
 @require_safe
+def team(request):
+    roles = {person["name"]: person["role"] for person in PUBLIC_COMPANY["founders"]}
+    people = [dict(person, role=roles[person["name"]],
+                   **{f"{key}_{width}": f"img/team/{person['photo']}{suffix}-{width}.webp"
+                      for key, suffix in (("photo", ""), ("color", "-color")) for width in (360, 720)})
+              for person in TEAM]
+    return render(request, "landing/team.html", {
+        "team": people,
+        "team_description": "Defex Robotics was founded by twin brothers Husan and Hasan Mavlonov, who have been building together for more than 20 years."})
+
+
+@require_safe
 def company_json(request):
     response = JsonResponse(PUBLIC_COMPANY, json_dumps_params={"indent": 2})
     response["X-Robots-Tag"] = "noindex"
@@ -160,6 +187,7 @@ def llms_txt(request):
         "- [Home](" + PUBLIC_COMPANY["url"] + "): what the robot does",
         "- [Prototype](" + CANONICAL_ORIGIN + reverse("prototype") + "): the robot on an endless line, in simulation",
         "- [Why us](" + CANONICAL_ORIGIN + reverse("why_us") + "): why robots that plug in and test every connector: the test, feeling its way in, new parts, and where we are today",
+        "- [Team](" + CANONICAL_ORIGIN + reverse("team") + "): the founders",
         "- [Careers](" + CANONICAL_ORIGIN + reverse("careers") + "): open roles",
         "- [Security](" + CANONICAL_ORIGIN + reverse("security") + "): data handling and vulnerability reporting",
         "- [Privacy](" + CANONICAL_ORIGIN + reverse("privacy") + ") and [Terms](" + CANONICAL_ORIGIN + reverse("terms") + ")", "",
@@ -191,6 +219,7 @@ def sitemap(request):
     # Do not manufacture lastmod=date.today(). Omit unknown modification dates.
     pages = [(reverse("home"), None), (reverse("careers"), None),
              (reverse("blog"), None), (reverse("why_us"), None),
+             (reverse("team"), None),
              (reverse("prototype"), None),
              (reverse("security"), None),
              (reverse("privacy"), None), (reverse("terms"), None), (reverse("cookies"), None)]
