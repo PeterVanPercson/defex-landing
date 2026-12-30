@@ -18,17 +18,14 @@
 
 <main class="page teampage">
     <section class="team" id="team" aria-labelledby="team-title">
-        <div class="team__head">
-            <h1 class="team__title engraved" id="team-title">Founding team.</h1>
-            <p class="team__lead">Founded by twin brothers who&rsquo;ve been building together for more than 20&nbsp;years.</p>
-        </div>
+        <h1 class="team__title engraved" id="team-title">Founding team.</h1>
         <ul class="founders">
             {% for person in team %}
             <li class="founder">
                 <div class="founder__frame">
                     <div class="founder__print">
-                        <img class="founder__photo" src="{% static person.photo_720 %}?v={{ asset_v }}" srcset="{% static person.photo_360 %}?v={{ asset_v }} 360w, {% static person.photo_720 %}?v={{ asset_v }} 720w" sizes="(max-width: 599px) 44vw, (max-width: 959px) 30vw, 300px" width="720" height="900" alt="Portrait of {{ person.name }}" decoding="async">
-                        <img class="founder__color" src="{% static person.color_720 %}?v={{ asset_v }}" srcset="{% static person.color_360 %}?v={{ asset_v }} 360w, {% static person.color_720 %}?v={{ asset_v }} 720w" sizes="(max-width: 599px) 44vw, (max-width: 959px) 30vw, 300px" width="720" height="900" alt="" decoding="async">
+                        <img class="founder__photo" src="{% static person.photo_720 %}?v={{ asset_v }}" srcset="{% static person.photo_360 %}?v={{ asset_v }} 360w, {% static person.photo_720 %}?v={{ asset_v }} 720w" sizes="(max-width: 599px) 44vw, 300px" width="720" height="900" alt="Portrait of {{ person.name }}" decoding="async">
+                        <img class="founder__color" src="{% static person.color_720 %}?v={{ asset_v }}" srcset="{% static person.color_360 %}?v={{ asset_v }} 360w, {% static person.color_720 %}?v={{ asset_v }} 720w" sizes="(max-width: 599px) 44vw, 300px" width="720" height="900" alt="" decoding="async">
                     </div>
                 </div>
                 <div class="founder__id">
@@ -44,14 +41,6 @@
                 </div>
             </li>
             {% endfor %}
-            <li class="founder founder--open">
-                <div class="founder__frame">
-                    <div class="founder__open">
-                        <h2 class="founder__join engraved">Build with us.</h2>
-                        <a class="cta" href="{% url 'careers' %}">See open roles</a>
-                    </div>
-                </div>
-            </li>
         </ul>
     </section>
 </main>
