@@ -407,7 +407,7 @@ class SiteTests(SimpleTestCase):
         for name in ("husan-mavlonov", "hasan-mavlonov"):
             self.assertIn(f"img/team/{name}-720", page)
         self.assertIn('<p class="founder__role">Co-founder</p>', page)
-        self.assertIn('<p class="founder__role">Co-founder and CTO</p>', page)
+        self.assertIn('<p class="founder__role">Co-founder and CTO, ex-NVIDIA</p>', page)
         self.assertNotIn("CEO", page)
         self.assertIn('href="/team/"', self.client.get("/").content.decode())
 
