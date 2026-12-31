@@ -417,12 +417,13 @@ class SiteTests(SimpleTestCase):
             self.assertIn(f'class="founder__a" href="{url}"', body)
         self.assertEqual(body.count('class="founder__a"'), 4)
         # his calls, 2026-12-30: no line under the title, no hiring cell beside the founders
-        for gone in ("twin brothers", "founder--open", "Build with us", "See open roles"):
+        for gone in ("twin brothers", "founder--open", "See open roles", "Our team"):
             self.assertNotIn(gone, page)
-        # his call, 2026-12-30: no big title; a small pen-circled "OUR TEAM" at the bottom middle is the h1
-        self.assertNotIn("Founding team", page)
+        # his call, 2026-12-30: "Founding team." stays the title; the hiring line is a small
+        # pen-circled "BUILD WITH US" at the bottom middle, and it goes to the open roles
+        self.assertIn('<h1 class="team__title engraved" id="team-title">Founding team.</h1>', body)
         self.assertEqual(body.count("<h1"), 1)
-        self.assertIn('<h1 class="team__mark" id="team-title"><span class="team__sr">Our team</span><svg class="team__ink"', body)
+        self.assertIn('<a class="team__mark" href="/careers/"><span class="team__sr">Build with us</span><svg class="team__ink"', body)
         self.assertNotIn("founder__bio", page)
         self.assertIn('href="/team/"', self.client.get("/").content.decode())
 
