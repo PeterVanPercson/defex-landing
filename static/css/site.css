@@ -2053,19 +2053,22 @@ section.backers { scroll-margin-top: 33vh; }
 
 /* /team/ (his references, 2026-12-30: Shepherd's team section for the order of
    things, Sequoia's team page for the hairlines). One block down the middle of
-   the page: the two founders, a cell each, and the mark under them. Each cell
+   the page: the title, the two founders, a cell each, and the mark under them. Each cell
    is a subgrid of the row's two tracks (the frame, then the words), so both
    start their words on one line. The hairlines stop short of each other at
    the corners. */
 .teampage { padding-block: clamp(48px, 9vh, 96px) 0; }
-.team { display: flex; flex-direction: column; max-width: 624px; margin-inline: auto; }
-/* the page's title is a small pen-circled mark under the founders, in the middle
-   (his picture, 2026-12-30). The space over it is the footer's own margin under
-   it, so it sits halfway between the logos and the footer's line. */
-.team__mark { order: 1; align-self: center; margin-top: clamp(56px, 9vh, 92px); color: var(--ink); line-height: 0; }
+.team { max-width: 624px; margin-inline: auto; }
+.team__title { font-family: var(--serif); font-size: clamp(34px, 4.4vw, 56px); font-weight: 400; line-height: 1.08; letter-spacing: -.012em; }
+/* the way to the open roles: a small pen-circled "BUILD WITH US" under the
+   founders, in the middle (his picture, 2026-12-30). The space over it is the
+   footer's own margin under it, so it sits halfway between the logos and the
+   footer's line. */
+.team__mark { display: block; width: max-content; margin: clamp(56px, 9vh, 92px) auto 0; color: var(--ink-soft); line-height: 0; transition: color .2s ease; }
+.team__mark:hover, .team__mark:focus-visible { color: var(--ink); }
 .team__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.team__ink { display: block; width: 124px; height: auto; overflow: visible; }
-.founders { --cell: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; margin: 0 calc(var(--cell) * -1); list-style: none; }
+.team__ink { display: block; width: 173px; height: auto; overflow: visible; }
+.founders { --cell: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; margin: clamp(32px, 5vh, 52px) calc(var(--cell) * -1) 0; list-style: none; }
 /* its one column is the track's width, never its content's: the logo row shrinks to fit it */
 .founder { display: grid; grid-row: span 2; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
 .founder__frame { position: relative; padding: var(--cell); }
