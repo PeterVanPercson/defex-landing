@@ -1895,10 +1895,16 @@ body:has(.hero--card) .topbar { --bg: var(--page); --ink: #1A1815; --ink-soft: r
 section.backers { scroll-margin-top: 33vh; }
 .backers { padding: 0 var(--pad) clamp(60px, 9vh, 80px); border-top: 0; box-shadow: none; display: flex; flex-direction: column; align-items: center; gap: 30px; }
 .backers__k { font-size: 17px; line-height: 1.6; text-align: center; color: rgba(26, 24, 21, .7); text-wrap: balance; }
-.backers__panel { width: 100%; max-width: 436px; padding: 38px; background: rgba(0, 0, 0, .04); opacity: .5; }
-.backers__grid { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+.backers__panel { width: 100%; max-width: 631px; padding: 38px; background: rgba(0, 0, 0, .04); opacity: .5; }
+.backers__grid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
 .backers__cell { position: relative; height: 50px; }
 .backers__logo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: url(#backers-ink); }
+/* three marks (Shor joined 2027-01-01): one row on a desk; on a phone two and then one, centred, so no mark shrinks */
+@media (max-width: 620px) {
+    .backers__panel { max-width: 436px; }
+    .backers__grid { grid-template-columns: repeat(2, 1fr); }
+    .backers__cell:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 15px); justify-self: center; }
+}
 @media (max-aspect-ratio: 6/5) {
     .hero--photo .hero__sticky { height: auto; min-height: 0; }
     .hero--photo .hero__screen { flex: 0 0 auto; aspect-ratio: auto; }

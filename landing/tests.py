@@ -327,7 +327,7 @@ class SiteTests(SimpleTestCase):
         for gone in ("NVIDIA", "University of Michigan", "MathWorks", "Google"):
             self.assertNotIn(f'alt="{gone}"', home)
         self.assertEqual(home.count('id="roll-ink"'), 0)
-        self.assertEqual(sorted(p.name for p in (Path(settings.BASE_DIR) / "static/img/partners").iterdir()), ["andreessen-horowitz.png", "ycombinator.svg"])
+        self.assertEqual(sorted(p.name for p in (Path(settings.BASE_DIR) / "static/img/partners").iterdir()), ["andreessen-horowitz.png", "shor.svg", "ycombinator.svg"])
 
     def test_hero_corner_says_backed_by_yc(self):
         """His calls, 2026-11-08, 2026-11-24 and 2026-12-02: the hero's bottom-right says "Backed by" then Y Combinator in orange, no mark, no icon; since 2026-12-03 in the button's glass with an orange rim; since 2026-12-21 the pill is holo foil and the words are one dark ink."""
@@ -351,8 +351,10 @@ class SiteTests(SimpleTestCase):
         block = home.split('id="backers"', 1)[1].split("</section>", 1)[0]
         self.assertIn("grateful for the support of our investors.</p>", block)
         self.assertNotIn("including", block)
-        self.assertEqual(block.count('class="backers__logo"'), 2)
+        self.assertEqual(block.count('class="backers__logo"'), 3)
         self.assertLess(block.index('alt="Andreessen Horowitz"'), block.index('alt="Y Combinator"'))
+        # his call, 2027-01-01: Shor (YC S25) joins the investors, after Y Combinator
+        self.assertLess(block.index('alt="Y Combinator"'), block.index('alt="Shor (YC S25)"'))
         css = (Path(settings.BASE_DIR) / "static/css/site.css").read_text()
         self.assertIn("filter: url(#backers-ink); }", css)
         self.assertIn('<filter id="backers-ink"', block)
